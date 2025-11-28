@@ -1,0 +1,264 @@
+/* ======== BASE ======== */
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f9;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* ======== TOPBAR ======== */
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 8px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  position: relative;
+  z-index: 1200;
+}
+.topbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo-text { font-weight: 600; color: #004a87; }
+.navbar { display: flex; gap: 18px; }
+.nav-link { color: #004a87; text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+.nav-link:hover { color: #0072bb; }
+
+/* ======== HEADER ======== */
+header.hero-header {
+  background: url('https://datos.gob.ar/user_images/jumbotron.png') no-repeat center center;
+  background-size: cover;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 14px 0 10px;
+  min-height: 120px;
+}
+.header-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+header h1 {
+  font-weight: 500;
+  font-size: 1.8rem;
+  margin: 0;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ======== CONTROLES ======== */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+}
+.controls select,
+.controls button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #333;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  box-sizing: border-box;
+  height: 38px;
+}
+.controls select:focus,
+.controls button:focus {
+  outline: none;
+  border-color: #0072bb;
+  box-shadow: 0 0 4px rgba(0,114,187,0.4);
+}
+.controls button {
+  background: #0072bb;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+}
+.controls button:hover { background: #005f99; }
+.controls select, .controls button { flex: 1 1 180px; max-width: 220px; }
+
+/* ======== LAYOUT PRINCIPAL ======== */
+.page {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: start;
+  gap: 22px;
+  max-width: 1600px;
+  width: 94%;
+  margin: 24px auto;
+}
+.sidebar {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  padding: 16px;
+  position: sticky;
+  top: 140px; /* por debajo del header sticky */
+}
+.sidebar-title {
+  margin: 0 0 8px 0;
+  color: #004a87;
+  font-weight: 700;
+}
+.sidebar-note {
+  margin: 0 0 12px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+.export-btn {
+  width: 100%;
+  border: 1px solid #cfe1f1;
+  background: #e7f1fb;
+  color: #0b4d82;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.export-btn:hover { background: #d9ebfb; }
+.export-btn.primary {
+  background: #0072bb;
+  color: #fff;
+  border-color: #0072bb;
+}
+.export-btn.primary:hover { background: #005f99; }
+.sidebar-sep {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 12px 0;
+}
+.sidebar-hint {
+  display: block;
+  margin-top: 6px;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* ======== GRID DE TARJETAS ======== */
+.grid-wrap { width: 100%; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(460px, 48vh);
+  gap: 22px;
+  width: 100%;
+}
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+
+/* ======== CHARTS ======== */
+.chart-card { display: flex; flex: 1; flex-direction: column; justify-content: stretch; align-items: stretch; position: relative; padding: 10px; }
+.chart-card canvas {
+  flex: 1; width: 100% !important; height: 100% !important; display: block; object-fit: fill !important; aspect-ratio: auto;
+}
+#lineChart { transform: scale(0.96); transform-origin: center; }
+
+/* ======== MAPA ======== */
+#map { flex: 1; width: 100%; height: 100%; border-radius: 6px; position: relative; }
+.map-overlay-for-pdf {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg,#f2f6fb,#f2f6fb 12px,#e7eef8 12px,#e7eef8 24px);
+  color: #1b4e81;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* Durante exportación mostramos el overlay para evitar CORS de tiles */
+body.exporting .map-overlay-for-pdf { display: flex; }
+
+/* ======== PANEL ANÁLISIS ======== */
+#analysisPanel { font-size: 14px; color: #333; padding: 12px; }
+#analysisPanel h3 { color: #0072bb; margin-top: 0; }
+
+/* ======== FOOTER ======== */
+footer {
+  background: #0072bb;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+footer a { color: #fff; text-decoration: underline; }
+
+/* ======== MODAL SOBRE EL PROYECTO ======== */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.55); z-index: 3000; display: none;
+}
+.modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: #fff; border-radius: 10px; box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+  width: 80%; max-width: 950px; max-height: 85vh; overflow-y: auto; z-index: 3100; display: none; animation: fadeIn 0.3s ease;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #0072bb; color: #fff; border-radius: 10px 10px 0 0; }
+.close-btn { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+.modal-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px; border-bottom: 1px solid #ddd; background: #f7f9fc; }
+.tab-btn { background: #e7edf3; border: 1px solid #c9d7e0; border-radius: 6px; padding: 6px 14px; cursor: pointer; transition: all 0.2s ease; }
+.tab-btn.active { background: #0072bb; color: #fff; border-color: #0072bb; }
+.modal-content { padding: 20px; color: #333; }
+.tab { display: none; } .tab.active { display: block; }
+.modal.active, .modal-overlay.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -48%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 1200px) {
+  .page { grid-template-columns: 1fr; }
+  .sidebar { position: static; top: auto; }
+  .grid { grid-template-columns: 1fr; grid-auto-rows: minmax(420px, auto); gap: 18px; }
+  .header-container h1 { font-size: 1.6rem; }
+  .controls { flex-wrap: wrap; gap: 8px; max-width: 95%; }
+  .controls select, .controls button { flex: 1 1 45%; max-width: 48%; }
+}
+@media (max-width: 768px) {
+  header.hero-header { min-height: 100px; padding: 10px 0; }
+  .header-container h1 { font-size: 1.3rem; line-height: 1.4; padding: 0 10px; }
+  .controls { flex-direction: column; align-items: stretch; width: 90%; max-width: 400px; margin-top: 10px; }
+  .controls select, .controls button { width: 100%; max-width: 100%; font-size: 0.95rem; }
+  .topbar-container { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .navbar { gap: 10px; flex-wrap: wrap; }
+  footer { font-size: 0.8rem; padding: 12px; }
+}
+@media (max-width: 480px) {
+  .header-container h1 { font-size: 1.1rem; }
+  .card { border-radius: 6px; }
+  .modal { width: 95%; max-width: 95%; border-radius: 8px; }
+  .modal-header { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .tab-btn { flex: 1 1 100%; font-size: 0.9rem; }
+}
